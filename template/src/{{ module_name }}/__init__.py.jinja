@@ -1,0 +1,12 @@
+{% if "commit_rules" in customizations -%}
+from {{ module_name }}.cz_{{ module_name }} import {{ cz_class_name }} as {{ cz_class_name }}
+{% endif -%}
+{% if "version_provider" in customizations -%}
+from {{ module_name }}.version_provider import {{ version_provider_class_name }} as {{ version_provider_class_name }}
+{% endif -%}
+{% if "version_scheme" in customizations -%}
+from {{ module_name }}.version_scheme import {{ version_scheme_class_name }} as {{ version_scheme_class_name }}
+{% endif -%}
+{% if "changelog_format" in customizations -%}
+from {{ module_name }}.changelog_format import {{ changelog_format_class_name }} as {{ changelog_format_class_name }}
+{% endif -%}
