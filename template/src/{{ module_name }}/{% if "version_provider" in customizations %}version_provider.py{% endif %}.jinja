@@ -1,0 +1,10 @@
+from commitizen.providers import VersionProvider
+
+
+class {{ version_provider_class_name }}(VersionProvider):
+
+    def get_version(self) -> str:
+        raise NotImplementedError("Not Implemented yet")
+
+    def set_version(self, version: str) -> None:
+        raise NotImplementedError("Not Implemented yet")

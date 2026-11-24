@@ -1,0 +1,119 @@
+project_name:
+  type: str
+  help: What is the project name?
+  default: "{{ _folder_name | lower | replace (' ', '-') | replace ('_', '-')}}"
+
+module_name:
+  type: str
+  help: "What is the Python module name?"
+  ask: false
+  default: "{{ project_name | lower | replace('-', '_') | replace(' ', '_') }}"
+
+class_name:
+  type: str
+  help: "What is the Python Class name?"
+  ask: false
+  default: "{{ module_name | replace('_', ' ') | title | replace(' ', '') }}"
+
+project_description:
+  type: str
+  help: "Provide project description"
+
+customizations:
+  type: str
+  help: "What customizations do you want to include?"
+  multiselect: true
+  default: ["commit_rules"]
+  choices:
+    - commit_rules
+    - version_provider
+    - version_scheme
+    - changelog_format
+
+cz_class_name:
+  type: str
+  help: "What is the commit rule class name?"
+  ask: false
+  when: "{{ 'commit_rules' in customizations}}"
+  default: "{{ class_name }}Cz"
+
+version_provider_name:
+  type: str
+  help: "How should the version provider be called?"
+  placeholder: pyproject
+  when: "{{ 'version_provider' in customizations}}"
+  validator: >-
+    {% if not (version_provider_name | regex_search('^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$')) %}
+    Must be in snake_case (lowercase letters, numbers, and single underscores, e.g. uv, cargo).
+    {% endif %}
+
+version_provider_class_name:
+  type: str
+  help: "What is the version provider class name?"
+  ask: false
+  when: "{{ 'version_provider' in customizations}}"
+  default: "{{ version_provider_name | replace('_', ' ') | title | replace(' ', '') }}"
+
+version_scheme_name:
+  type: str
+  help: "How should the version scheme be called?"
+  placeholder: mysemver3
+  when: "{{ 'version_scheme' in customizations}}"
+  validator: >-
+    {% if not (version_scheme_name | regex_search('^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$')) %}
+    Must be in snake_case (lowercase letters, numbers, and single underscores, e.g. semver, pep440).
+    {% endif %}
+
+version_scheme_class_name:
+  type: str
+  help: "What is the version scheme class name?"
+  ask: false
+  when: "{{ 'version_scheme' in customizations}}"
+  default: "{{ version_scheme_name | replace('_', ' ') | title | replace(' ', '') }}"
+
+changelog_format_name:
+  type: str
+  help: "How should the changelog_format scheme be called?"
+  placeholder: markdown2
+  when: "{{ 'changelog_format' in customizations}}"
+  validator: >-
+    {% if not (changelog_format_name | regex_search('^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$')) %}
+    Must be in snake_case (lowercase letters, numbers, and single underscores, e.g., markdown, asciidoc).
+    {% endif %}
+
+changelog_format_class_name:
+  type: str
+  help: "What is the changelog format class name?"
+  ask: false
+  when: "{{ 'changelog_format' in customizations}}"
+  default: "{{ changelog_format_name | replace('_', ' ') | title | replace(' ', '') }}"
+
+version:
+  type: str
+  help: "Starting project's version"
+  default: "0.1.0"
+
+license:
+  type: str
+  help: "Choose a project license"
+  default: "MIT"
+  choices:
+    - "MIT"
+    - "BSD"
+    - "ISCL"
+    - "Apache Software License 2.0"
+    - "EUPL"
+    - "Not open source"
+
+open_source_ci:
+  type: str
+  help: "Do you want to include CI to open source your package?"
+  default: "none"
+  choices:
+    - "none"
+    - "github"
+
+_subdirectory: template
+
+_exclude:
+  - "{% if 'github' not in open_source_ci -%}.github{% endif %}"

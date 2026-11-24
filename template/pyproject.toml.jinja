@@ -1,0 +1,42 @@
+[project]
+name = "{{ project_name }}"
+version = "{{ version }}"
+description = "{{ project_description }}"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "{{ license }}"
+dependencies = [
+  "commitizen>=4",
+]
+
+{% if "commit_rules" in customizations -%}
+[project.entry-points."commitizen.plugin"]
+cz_{{ module_name }} = "{{module_name}}:cz_class_name"
+{% endif -%}
+
+{% if "version_provider" in customizations -%}
+[project.entry-points."commitizen.provider"]
+{{ version_provider_name }} = "{{ module_name }}:{{ version_provider_class_name }}"
+{% endif -%}
+
+{% if "version_scheme" in customizations -%}
+[project.entry-points."commitizen.scheme"]
+{{ version_scheme_name }} = "{{ module_name }}:{{ version_scheme_class_name }}"
+{% endif -%}
+
+{% if "changelog_format" in customizations -%}
+[project.entry-points."commitizen.changelog_format"]
+{{ changelog_format_name }} = "{{ module_name }}:{{ changelog_format_class_name }}"
+{% endif -%}
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "v$version"
+version_provider = "pep621"
+version_scheme = "pep440"
+update_changelog_on_bump = true
+major_version_zero = true

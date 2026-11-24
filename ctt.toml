@@ -1,0 +1,24 @@
+[defaults]
+project_description = "Testing the template"
+
+# Parametrize each output with a relative path and optionally any values to override
+[output.".ctt/defaults"]
+
+[output.".ctt/no-all"]
+include_all = false
+
+[output.".ctt/all-variables"]
+project_name = "all-variables"
+project_description = "A project with all the non-hidden variables"
+customizations = [
+  "commit_rules",
+  "version_provider",
+  "version_scheme",
+  "changelog_format",
+]
+version_provider_name = "all_var"
+version_scheme_name = "all_ver"
+changelog_format_name = "markver"
+version = "0.0.1"
+license = "BSD"
+open_source_ci = "github"

@@ -1,7 +1,7 @@
 from commitizen.cz.base import BaseCommitizen
 
 
-class {{cookiecutter.cz_name | capitalize}}Cz(BaseCommitizen):
+class {{ cz_class_name }}(BaseCommitizen):
     def questions(self) -> list:
         raise NotImplementedError("Not Implemented yet")
 

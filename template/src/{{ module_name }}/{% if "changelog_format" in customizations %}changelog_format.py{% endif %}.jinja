@@ -1,0 +1,18 @@
+from typing import TYPE_CHECKING
+
+from commitizen.changelog_formats.base import BaseFormat
+
+if TYPE_CHECKING:
+    from commitizen.tags import VersionTag
+
+# Review implementation at
+# https://github.com/commitizen-tools/commitizen/blob/master/commitizen/changelog_formats/base.py
+
+class {{ changelog_format_class_name }}(BaseFormat):
+    extension = ""
+
+    def parse_version_from_title(self, line: str) -> VersionTag | None:
+        raise NotImplementedError("Not Implemented yet")
+
+    def parse_title_level(self, line: str) -> int | None:
+        raise NotImplementedError("Not Implemented yet")
