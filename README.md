@@ -17,10 +17,10 @@ Commitizen copier template for [commitizen](https://github.com/commitizen-tools/
 
 ## Usage
 
-1. Initialize project through copier
+1. Initialize project using copier
 
 ```sh
-uvx copier https://github.com/commitizen-tools/commitizen_cz_template.git <your_plugin_name>
+uvx copier copy https://github.com/commitizen-tools/commitizen_cz_template.git <your_plugin_name>
 ```
 
 2. Implement your ideas, check the docs if you are in doubt
